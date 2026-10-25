@@ -1,0 +1,9 @@
+Copyright (c) 2026 The Setshine authors. All rights reserved.
+
+PLACEHOLDER: the project owner has not chosen a license yet. Until they do,
+no permission is granted to copy, modify or distribute this software.
+
+Third-party components keep their own licenses:
+- Instrument Sans and IBM Plex Mono fonts: SIL Open Font License 1.1
+- Optional Kokoro voice support pulls in espeak-ng via phonemizer (GPL-3.0).
+  See docs/model-providers.md before distributing a build that includes it.

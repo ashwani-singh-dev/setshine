@@ -1,0 +1,121 @@
+/* Setshine — generated from tokens.json */
+:root, [data-theme="dark"] {
+  --surface-0: #0C0D10;
+  --surface-1: #121418;
+  --surface-2: #181A1F;
+  --surface-3: #1F2228;
+  --surface-4: #272A31;
+  --surface-glass: rgba(24, 26, 31, 0.72);
+  --scrim: rgba(4, 5, 7, 0.60);
+  --line: #262930;
+  --line-strong: #646975;
+  --fg: #ECEDF0;
+  --fg-muted: #A6AAB4;
+  --fg-subtle: #868B95;
+  --fg-disabled: #565A64;
+  --accent: #F4A261;
+  --accent-hover: #F7B47E;
+  --accent-soft: #2E2115;
+  --on-accent: #1B1206;
+  --tide: #86B7FF;
+  --tide-soft: #14233A;
+  --success: #4FD1C5;
+  --success-soft: #0E2A2A;
+  --warning: #E9C75F;
+  --warning-soft: #2A2410;
+  --danger: #F27387;
+  --danger-soft: #33171F;
+  --on-danger: #22080E;
+  --focus: #8FBCFF;
+  --orb-core: #FFE7C7;
+  --orb-glow: #F4A261;
+  --orb-deep: #7A3418;
+  --orb-cool: #86B7FF;
+  --code-bg: #101216;
+  --shadow-raised: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 1px 2px rgba(0, 0, 0, 0.40);
+  --shadow-popover: 0 0 0 1px rgba(255, 255, 255, 0.06), 0 12px 32px rgba(0, 0, 0, 0.50);
+  --shadow-dialog: 0 0 0 1px rgba(255, 255, 255, 0.07), 0 24px 64px rgba(0, 0, 0, 0.60);
+}
+[data-theme="light"] {
+  --surface-0: #FBFAF8;
+  --surface-1: #F3F2EF;
+  --surface-2: #FFFFFF;
+  --surface-3: #EEEDEA;
+  --surface-4: #E6E4E0;
+  --surface-glass: rgba(255, 255, 255, 0.74);
+  --scrim: rgba(22, 23, 27, 0.28);
+  --line: #E5E3DE;
+  --line-strong: #84888F;
+  --fg: #16171B;
+  --fg-muted: #565A63;
+  --fg-subtle: #686C76;
+  --fg-disabled: #A9ACB3;
+  --accent: #A9501A;
+  --accent-hover: #934514;
+  --accent-soft: #FBEBDD;
+  --on-accent: #FFFFFF;
+  --tide: #1F5FBF;
+  --tide-soft: #E6EEFB;
+  --success: #0A7369;
+  --success-soft: #E1F3F1;
+  --warning: #7F5B00;
+  --warning-soft: #FBF1D6;
+  --danger: #BF2944;
+  --danger-soft: #FBE6EA;
+  --on-danger: #FFFFFF;
+  --focus: #1F5FBF;
+  --orb-core: #FFD9AE;
+  --orb-glow: #E58A45;
+  --orb-deep: #9C431B;
+  --orb-cool: #5B8FE0;
+  --code-bg: #F4F3F0;
+  --shadow-raised: 0 1px 2px rgba(22, 23, 27, 0.08);
+  --shadow-popover: 0 0 0 1px rgba(22, 23, 27, 0.06), 0 12px 32px rgba(22, 23, 27, 0.14);
+  --shadow-dialog: 0 0 0 1px rgba(22, 23, 27, 0.06), 0 24px 64px rgba(22, 23, 27, 0.20);
+}
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 18px;
+  --radius-pill: 999px;
+  --control-sm: 24px;
+  --control-md: 30px;
+  --control-lg: 36px;
+  --mic: 56px;
+  --titlebar: 52px;
+  --sidebar: 240px;
+  --sidebar-collapsed: 60px;
+  --context-panel: 320px;
+  --measure: 680px;
+  --z-popover: 40;
+  --z-dialog: 50;
+  --z-toast: 60;
+  --font-sans: "Instrument Sans", -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@font-face { font-family: "Instrument Sans"; src: url("fonts/InstrumentSans-Variable.woff2") format("woff2"); font-weight: 400 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Instrument Sans"; src: url("fonts/InstrumentSans-Variable-Italic.woff2") format("woff2"); font-weight: 400 700; font-style: italic; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("fonts/IBMPlexMono-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("fonts/IBMPlexMono-Medium.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+.greeting { font-family: var(--font-sans); font-size: 30px; line-height: 36px; font-weight: 560; letter-spacing: -0.015em; }
+.title { font-family: var(--font-sans); font-size: 20px; line-height: 26px; font-weight: 600; letter-spacing: -0.01em; }
+.heading { font-family: var(--font-sans); font-size: 16px; line-height: 22px; font-weight: 600; }
+.body-long { font-family: var(--font-sans); font-size: 15px; line-height: 24px; font-weight: 400; }
+.body { font-family: var(--font-sans); font-size: 14px; line-height: 20px; font-weight: 400; }
+.body-strong { font-family: var(--font-sans); font-size: 14px; line-height: 20px; font-weight: 600; }
+.label { font-family: var(--font-sans); font-size: 13px; line-height: 18px; font-weight: 500; }
+.caption { font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 400; }
+.micro { font-family: var(--font-sans); font-size: 11px; line-height: 14px; font-weight: 500; letter-spacing: 0.02em; }
+.code { font-family: var(--font-mono); font-size: 13px; line-height: 20px; font-weight: 400; }
+.code-small { font-family: var(--font-mono); font-size: 12px; line-height: 16px; font-weight: 400; }

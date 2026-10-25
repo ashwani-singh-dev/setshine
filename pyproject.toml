@@ -1,0 +1,96 @@
+[project]
+name = "setshine"
+dynamic = ["version"]
+description = "A local-first personal AI companion for macOS with real-time voice."
+readme = "README.md"
+license = "LicenseRef-Proprietary"
+license-files = ["LICENSE"]
+requires-python = ">=3.12,<3.14"
+authors = [{ name = "Setshine contributors" }]
+classifiers = [
+    "Operating System :: MacOS :: MacOS X",
+    "Programming Language :: Python :: 3.12",
+    "Private :: Do Not Upload",
+]
+dependencies = [
+    "pydantic>=2.10,<3",
+    "httpx>=0.28,<1",
+    "numpy>=2.0,<3",
+    "sounddevice>=0.5,<0.6",
+    "keyring>=25,<26",
+    "pywebview>=6.0,<7",
+    "pyobjc-framework-AVFoundation>=11; sys_platform == 'darwin'",
+    "pyobjc-framework-IOBluetooth>=11; sys_platform == 'darwin'",
+]
+
+[project.optional-dependencies]
+# Natural local voice. Pulls onnxruntime and espeak-ng (GPL-3.0, via phonemizer).
+kokoro = ["kokoro-onnx>=0.5,<0.7"]
+openai = ["openai>=1.60,<4"]
+anthropic = ["anthropic>=0.50,<3"]
+gemini = ["google-genai>=1.0,<3"]
+cloud = ["setshine[openai,anthropic,gemini]"]
+
+[project.scripts]
+setshine = "setshine.cli:main"
+
+[dependency-groups]
+dev = [
+    "ruff>=0.9",
+    "pyright>=1.1.390",
+    "pytest>=8.3",
+    "pytest-asyncio>=0.25",
+    "pytest-timeout>=2.3",
+]
+
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[tool.hatch.version]
+path = "src/setshine/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/setshine"]
+artifacts = ["src/setshine/ui/static/**", "src/setshine/ui/assets/**"]
+
+[tool.uv]
+default-groups = ["dev"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests", "scripts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "S", "ASYNC", "PTH", "N"]
+ignore = [
+    "E501",   # ruff format owns layout; long lines left are user-facing copy and prompts
+    "N818",   # error names like NotFound and RateLimited read better without "Error"
+    "S101",   # assert is fine in tests and for type narrowing
+    "S603",   # subprocess calls use argument arrays from validated input; reviewed manually
+    "RUF001", "RUF002", "RUF003",  # typographic characters in user-facing copy are intended
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S105", "S106", "S108", "S311", "ASYNC"]
+"scripts/**" = ["S311"]
+
+[tool.pyright]
+include = ["src", "tests", "scripts"]
+pythonVersion = "3.12"
+typeCheckingMode = "standard"
+reportMissingModuleSource = false
+venvPath = "."
+venv = ".venv"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+timeout = 60
+markers = [
+    "hardware: needs a real microphone, speaker or installed model (deselect with -m 'not hardware')",
+    "slow: takes more than a few seconds",
+]
+addopts = "-m 'not hardware'"
